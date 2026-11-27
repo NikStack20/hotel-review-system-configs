@@ -22,6 +22,38 @@ spring:
           predicates:
             - Path=/auth/**
 
+        # OpenAPI documentation routes
+
+        - id: hotel-service-openapi
+          uri: lb://HOTEL-SERVICE
+          predicates:
+            - Path=/api-docs/hotel
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /api-docs/hotel
+                replacement: /v3/api-docs
+
+        - id: user-service-openapi
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api-docs/user
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /api-docs/user
+                replacement: /v3/api-docs
+
+        - id: rating-service-openapi
+          uri: lb://RATING-SERVICE
+          predicates:
+            - Path=/api-docs/rating
+          filters:
+            - name: RewritePath
+              args:
+                regexp: /api-docs/rating
+                replacement: /v3/api-docs
+
   security:
     oauth2:
       client:
@@ -49,3 +81,13 @@ management:
   tracing:
     sampling:
       probability: 1.0
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Hotel Service
+        url: /api-docs/hotel
+      - name: User Service
+        url: /api-docs/user
+      - name: Rating Service
+        url: /api-docs/rating
