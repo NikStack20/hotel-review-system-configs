@@ -33,6 +33,7 @@ spring:
               args:
                 regexp: /api-docs/hotel
                 replacement: /v3/api-docs
+            - TokenRelay
 
         - id: user-service-openapi
           uri: lb://USER-SERVICE
