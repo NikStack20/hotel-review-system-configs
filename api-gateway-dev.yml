@@ -44,6 +44,7 @@ spring:
               args:
                 regexp: /api-docs/user
                 replacement: /v3/api-docs
+            - TokenRelay
 
         - id: rating-service-openapi
           uri: lb://RATING-SERVICE
@@ -54,6 +55,7 @@ spring:
               args:
                 regexp: /api-docs/rating
                 replacement: /v3/api-docs
+            - TokenRelay
 
   security:
     oauth2:
