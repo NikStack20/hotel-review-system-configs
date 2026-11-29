@@ -6,16 +6,22 @@ spring:
           uri: lb://HOTEL-SERVICE
           predicates:
             - Path=/hotels/**,/cookingStaff/**,/cleaningStaff/**
+          filters:
+            - TokenRelay
 
         - id: rating-service
           uri: lb://RATING-SERVICE
           predicates:
             - Path=/ratings/**
+          filters:
+            - TokenRelay
 
         - id: user-service
           uri: lb://USER-SERVICE
           predicates:
             - Path=/users/**
+          filters:
+            - TokenRelay
 
         - id: AUTH
           uri: http://localhost:7053
